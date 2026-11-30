@@ -1,0 +1,176 @@
+/* =========================================================
+   Smart Academic Timetable Management System
+   Timetable Grid & Print Stylesheet
+========================================================= */
+
+.timetable-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    background-color: var(--bs-body-bg, #ffffff);
+}
+
+.timetable-table thead th {
+    background-color: #12213A !important;
+    color: #ffffff !important;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 12px 8px;
+    border: 1px solid #233554 !important;
+}
+
+.timetable-table tbody td {
+    vertical-align: top;
+    padding: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    transition: background-color 0.15s ease;
+}
+
+[data-bs-theme="dark"] .timetable-table {
+    background-color: #151f32 !important;
+}
+
+[data-bs-theme="dark"] .timetable-table thead th {
+    background-color: #090e1a !important;
+    color: #f8fafc !important;
+    border-color: #1e293b !important;
+}
+
+[data-bs-theme="dark"] .timetable-table tbody td {
+    border-color: #1e293b !important;
+}
+
+[data-bs-theme="dark"] .slot-card,
+[data-bs-theme="dark"] .slot-box {
+    background-color: #1e293b !important;
+    border-color: #3b82f6 !important;
+    color: #f8fafc !important;
+}
+
+[data-bs-theme="dark"] .slot-card small.text-dark {
+    color: #cbd5e1 !important;
+}
+
+[data-bs-theme="dark"] .bg-primary-subtle {
+    background-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+.slot-card,
+.slot-box {
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    word-break: break-word;
+    font-size: 0.85rem;
+    padding: 8px 10px;
+}
+
+.slot-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.slot-delete-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: transparent;
+    border: none;
+    font-size: 0.75rem;
+    cursor: pointer;
+    opacity: 0.6;
+    padding: 2px 4px;
+    line-height: 1;
+    border-radius: 4px;
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.slot-delete-btn:hover {
+    opacity: 1;
+    background-color: rgba(220, 53, 69, 0.15);
+}
+
+.print-header {
+    display: none;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #12213A;
+}
+
+/* Print Optimization */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11px !important;
+        padding: 12mm 10mm !important;
+        margin: 0 !important;
+    }
+
+    .no-print,
+    .navbar,
+    .sidebar,
+    .admin-sidebar,
+    footer,
+    .btn,
+    .alert,
+    #sidebarToggle,
+    .slot-delete-btn {
+        display: none !important;
+    }
+
+    .print-header {
+        display: block !important;
+    }
+
+    .container-fluid,
+    .card,
+    .card-body {
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .table-responsive {
+        overflow: visible !important;
+    }
+
+    .timetable-table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+    }
+
+    .timetable-table thead th {
+        background-color: #e9ecef !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+        font-size: 10px !important;
+        padding: 6px 4px !important;
+    }
+
+    .timetable-table tbody td {
+        border: 1px solid #000000 !important;
+        padding: 4px !important;
+        font-size: 9.5px !important;
+    }
+
+    .slot-card,
+    .slot-box {
+        box-shadow: none !important;
+        border: 1px solid #999999 !important;
+        background: #fdfdfd !important;
+        color: #000000 !important;
+        padding: 4px 6px !important;
+    }
+}
+

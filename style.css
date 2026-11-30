@@ -1,0 +1,717 @@
+/* =========================================================
+   SMART ACADEMIC TIMETABLE MANAGEMENT SYSTEM
+   Executive Modern Design System & Complete Dark Mode
+========================================================= */
+
+/* ---------------------------------------------------------
+   1. CSS VARIABLES (Theme Tokens)
+--------------------------------------------------------- */
+:root {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-card-subtle: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --border-subtle: #cbd5e1;
+    --navbar-bg: #0f172a;
+    --navbar-text: #ffffff;
+    --sidebar-bg: #0f172a;
+    --sidebar-section-title: #38bdf8;
+    --sidebar-link-text: #cbd5e1;
+    --sidebar-link-hover-bg: #1e293b;
+    --sidebar-link-hover-text: #ffffff;
+    --sidebar-link-active-bg: #2563eb;
+    --sidebar-link-active-text: #ffffff;
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --table-header-bg: #0f172a;
+    --table-header-text: #ffffff;
+    --table-hover-bg: rgba(37, 99, 235, 0.04);
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --card-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.06);
+    --hover-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.10);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+}
+
+[data-bs-theme="dark"] {
+    --bg-body: #0b1120;
+    --bg-card: #151f32;
+    --bg-card-subtle: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-color: #1e293b;
+    --border-subtle: #334155;
+    --navbar-bg: #090e1a;
+    --navbar-text: #f8fafc;
+    --sidebar-bg: #090e1a;
+    --sidebar-section-title: #38bdf8;
+    --sidebar-link-text: #94a3b8;
+    --sidebar-link-hover-bg: #1e293b;
+    --sidebar-link-hover-text: #ffffff;
+    --sidebar-link-active-bg: #3b82f6;
+    --sidebar-link-active-text: #ffffff;
+    --primary-color: #3b82f6;
+    --primary-hover: #60a5fa;
+    --table-header-bg: #090e1a;
+    --table-header-text: #f8fafc;
+    --table-hover-bg: rgba(255, 255, 255, 0.03);
+    --input-bg: #151f32;
+    --input-border: #334155;
+    --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    --hover-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------------------------------------------------
+   2. GLOBAL RESET & BASE STYLES
+--------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-body) !important;
+    color: var(--text-primary) !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* ---------------------------------------------------------
+   3. TOP NAVIGATION BAR
+--------------------------------------------------------- */
+.custom-navbar,
+.navbar {
+    background-color: var(--navbar-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    min-height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    letter-spacing: -0.3px;
+}
+
+.navbar-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.system-title {
+    font-weight: 700;
+}
+
+.user-pill {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* ---------------------------------------------------------
+   4. SIDEBAR NAVIGATION (Admin, Teacher, Student)
+--------------------------------------------------------- */
+.sidebar,
+#teacherSidebar,
+#studentSidebar {
+    width: 260px;
+    height: calc(100vh - 64px);
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    background-color: var(--sidebar-bg) !important;
+    border-right: 1px solid var(--border-color);
+    z-index: 1000;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px 0 30px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Scrollbar for Sidebar */
+.sidebar::-webkit-scrollbar,
+#teacherSidebar::-webkit-scrollbar,
+#studentSidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+#teacherSidebar::-webkit-scrollbar-thumb,
+#studentSidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 10px;
+}
+
+.sidebar-logo {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    color: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar-title h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.sidebar-title p {
+    margin: 2px 0 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.sidebar-section-title {
+    color: var(--sidebar-section-title) !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 14px 20px 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent !important;
+}
+
+.sidebar-link,
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    margin: 2px 10px;
+    color: var(--sidebar-link-text) !important;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+    background: transparent !important;
+    border: none !important;
+}
+
+.sidebar-link:hover,
+.sidebar-menu a:hover {
+    background-color: var(--sidebar-link-hover-bg) !important;
+    color: var(--sidebar-link-hover-text) !important;
+    transform: translateX(3px);
+}
+
+.sidebar-link.active,
+.sidebar-menu a.active {
+    background-color: var(--sidebar-link-active-bg) !important;
+    color: var(--sidebar-link-active-text) !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.sidebar-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-menu li {
+    margin: 0;
+}
+
+/* ---------------------------------------------------------
+   5. MAIN CONTENT LAYOUT
+--------------------------------------------------------- */
+.main-content,
+.student-main-content,
+.container-fluid.bg-body {
+    background-color: var(--bg-body) !important;
+    min-height: calc(100vh - 64px);
+    transition: margin-left 0.3s ease;
+}
+
+/* Margin on desktop */
+@media (min-width: 992px) {
+    .container-fluid,
+    .main-content,
+    .student-main-content {
+        margin-left: 260px !important;
+        width: calc(100% - 260px) !important;
+    }
+}
+
+/* Navbar container must ALWAYS span 100% with no sidebar margin */
+.navbar .container-fluid,
+.navbar .container,
+.custom-navbar .container-fluid,
+.custom-navbar .container {
+    margin-left: 0 !important;
+    width: 100% !important;
+}
+
+/* Prevent double-margins when main-content is nested inside container-fluid */
+.container-fluid .main-content,
+.main-content .container-fluid {
+    margin-left: 0 !important;
+    width: 100% !important;
+}
+
+/* Zero margin on mobile / tablet to prevent content cutoff */
+@media (max-width: 991.98px) {
+    .container-fluid,
+    .main-content,
+    .student-main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    .sidebar,
+    #teacherSidebar,
+    #studentSidebar {
+        transform: translateX(-100%);
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar.show,
+    #teacherSidebar.show,
+    #studentSidebar.show {
+        transform: translateX(0);
+    }
+}
+
+/* ---------------------------------------------------------
+   6. CARDS & WIDGETS
+--------------------------------------------------------- */
+.card,
+.dashboard-card,
+.portal-card {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--card-shadow) !important;
+    color: var(--text-primary) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+    box-shadow: var(--hover-shadow) !important;
+}
+
+.card-header {
+    background-color: transparent !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 16px 20px !important;
+    color: var(--text-primary) !important;
+    font-weight: 700;
+}
+
+.card-header.bg-primary {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+    color: #ffffff !important;
+}
+
+.card-header.bg-warning {
+    background: linear-gradient(135deg, #d97706, #f59e0b) !important;
+    color: #ffffff !important;
+}
+
+.card-body {
+    padding: 20px !important;
+    color: var(--text-primary) !important;
+}
+
+/* ---------------------------------------------------------
+   7. FORM CONTROLS & INPUTS
+--------------------------------------------------------- */
+.form-control,
+.form-select {
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 10px 14px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
+    outline: none;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+    color: var(--text-primary) !important;
+}
+
+/* ---------------------------------------------------------
+   8. TABLES & DATA LISTS
+--------------------------------------------------------- */
+.table-responsive {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.table {
+    margin-bottom: 0;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+    background-color: transparent !important;
+}
+
+.table thead th,
+.table thead tr th {
+    background-color: var(--table-header-bg) !important;
+    color: var(--table-header-text) !important;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 12px 14px;
+    border-color: var(--border-color) !important;
+    vertical-align: middle;
+}
+
+.table tbody td {
+    padding: 12px 14px;
+    vertical-align: middle;
+    font-size: 13.5px;
+    border-color: var(--border-color) !important;
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+.table-hover tbody tr:hover td {
+    background-color: var(--table-hover-bg) !important;
+}
+
+/* ---------------------------------------------------------
+   9. BUTTONS & BADGES
+--------------------------------------------------------- */
+.btn {
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    border-color: #1d4ed8;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1e40af, #1d4ed8);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.badge {
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+}
+
+/* ---------------------------------------------------------
+   10. MODALS
+--------------------------------------------------------- */
+.modal-content {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25) !important;
+    color: var(--text-primary) !important;
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 18px 22px;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color) !important;
+    padding: 14px 22px;
+}
+
+/* ---------------------------------------------------------
+   11. TEXT & UTILITY HELPERS
+--------------------------------------------------------- */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.bg-body {
+    background-color: var(--bg-body) !important;
+}
+
+.bg-light {
+    background-color: var(--bg-card-subtle) !important;
+}
+
+/* ---------------------------------------------------------
+   12. FOOTER
+--------------------------------------------------------- */
+footer,
+.footer {
+    padding: 20px 25px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted) !important;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    margin-top: 40px;
+}
+
+/* ---------------------------------------------------------
+   13. MODERN DASHBOARD & STUDENT / TEACHER COMPONENTS
+--------------------------------------------------------- */
+
+/* Welcome Hero Banner */
+.welcome-hero {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(14, 165, 233, 0.04) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--card-shadow);
+}
+[data-bs-theme="dark"] .welcome-hero {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(30, 41, 59, 0.4) 100%);
+    border-color: #334155;
+}
+
+/* Metric / Stat Cards */
+.metric-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary);
+}
+.metric-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+.metric-icon.icon-blue { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
+.metric-icon.icon-green { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+.metric-icon.icon-purple { background: rgba(147, 51, 234, 0.12); color: #9333ea; }
+.metric-icon.icon-orange { background: rgba(249, 115, 22, 0.12); color: #f97316; }
+.metric-icon.icon-amber { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+.metric-icon.icon-cyan { background: rgba(6, 182, 212, 0.12); color: #06b6d4; }
+.metric-icon.icon-rose { background: rgba(244, 63, 94, 0.12); color: #f43f5e; }
+.metric-icon.icon-indigo { background: rgba(99, 102, 241, 0.12); color: #6366f1; }
+
+.metric-val {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-top: 6px;
+    margin-bottom: 2px;
+}
+.metric-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+/* Student & Teacher Dashboard Grids */
+.student-dashboard-grid,
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.student-dashboard-card,
+.dashboard-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.student-dashboard-card:hover,
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.student-card-icon,
+.dashboard-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.student-dashboard-card h3,
+.dashboard-card-content h3 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+.student-dashboard-card span,
+.dashboard-card-content p {
+    font-size: 0.825rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+    margin: 0;
+    display: block;
+}
+
+/* Student Quick Actions */
+.student-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.student-action-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+}
+.student-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.student-action-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: var(--text-primary);
+}
+.student-action-card p {
+    font-size: 0.825rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+.student-action-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+    border-radius: 12px;
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Quick Action Buttons */
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.quick-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.quick-action-btn:hover {
+    transform: translateY(-2px);
+}

@@ -1,0 +1,215 @@
+/* =========================================================
+   STUDENT PORTAL SPECIFIC STYLESHEET
+   Smart Academic Timetable Management System
+   File: assets/css/student.css
+========================================================= */
+
+/* Student Accent Colors */
+:root {
+    --student-accent: #0284c7;
+    --student-accent-hover: #0369a1;
+}
+
+/* Student Sidebar */
+#studentSidebar {
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+}
+
+/* Student Information Cards Grid */
+.student-dashboard-grid,
+.student-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.student-dashboard-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    word-break: break-all;
+}
+.student-dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--student-accent);
+}
+
+.student-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.student-dashboard-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.student-dashboard-card span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* Quick Actions Section */
+.student-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.student-action-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+}
+.student-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--student-accent);
+    color: var(--student-accent);
+}
+
+.student-action-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+    border-radius: 12px;
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.student-action-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: var(--text-primary);
+}
+.student-action-card p {
+    font-size: 0.825rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Subjects & Results Cards */
+.student-subject-card,
+.student-result-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.student-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+    color: var(--text-primary);
+}
+.student-table th {
+    background-color: var(--bg-card-subtle);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.825rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    border-bottom: 2px solid var(--border-color);
+}
+.student-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+.student-table tr:hover td {
+    background-color: rgba(2, 132, 199, 0.04);
+}
+[data-bs-theme="dark"] .student-table tr:hover td {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Student Login Page */
+.student-login-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 10% 20%, rgba(2, 132, 199, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 40%),
+                var(--bg-body);
+    padding: 20px;
+}
+.student-login-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+[data-bs-theme="dark"] .student-login-card {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    background-color: #111827;
+    border-color: #1f2937;
+}
+
+.student-login-header {
+    background: linear-gradient(135deg, #075985 0%, #0284c7 100%);
+    color: #ffffff;
+    padding: 32px 24px;
+    text-align: center;
+}
+.student-login-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+

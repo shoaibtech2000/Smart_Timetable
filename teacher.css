@@ -1,0 +1,179 @@
+/* =========================================================
+   TEACHER PORTAL SPECIFIC STYLESHEET
+   Smart Academic Timetable Management System
+   File: assets/css/teacher.css
+========================================================= */
+
+/* Teacher Accent Colors */
+:root {
+    --teacher-accent: #059669;
+    --teacher-accent-hover: #047857;
+}
+
+/* Teacher Sidebar */
+#teacherSidebar {
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+}
+
+/* Teacher Dashboard Layout */
+.teacher-dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Assigned Courses Page */
+.teacher-page {
+    padding: 0;
+}
+
+.teacher-info {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--card-shadow);
+}
+
+.total-badge {
+    background-color: rgba(5, 150, 105, 0.12);
+    color: var(--teacher-accent);
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid rgba(5, 150, 105, 0.25);
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+.courses-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.courses-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-primary);
+}
+
+.courses-table th {
+    background-color: var(--bg-card-subtle);
+    color: var(--text-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.courses-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.courses-table tr:hover td {
+    background-color: rgba(5, 150, 105, 0.04);
+}
+[data-bs-theme="dark"] .courses-table tr:hover td {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.course-code {
+    font-weight: 700;
+    color: var(--primary);
+    background: rgba(37, 99, 235, 0.08);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+/* Schedule Table in Teacher View */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.schedule-table th {
+    background: var(--bg-card-subtle);
+    color: var(--text-primary);
+    padding: 12px;
+    border: 1px solid var(--border-color);
+}
+.schedule-table td {
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+/* Teacher Login Styles */
+.teacher-login-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 10% 20%, rgba(5, 150, 105, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(13, 148, 136, 0.06) 0%, transparent 40%),
+                var(--bg-body);
+    padding: 20px;
+}
+.teacher-login-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+[data-bs-theme="dark"] .teacher-login-card {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    background-color: #111827;
+    border-color: #1f2937;
+}
+
+.teacher-login-header {
+    background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+    color: #ffffff;
+    padding: 32px 24px;
+    text-align: center;
+}
+.teacher-login-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Print Overrides */
+@media print {
+    .no-print,
+    .navbar,
+    .sidebar,
+    #teacherSidebar,
+    footer,
+    .footer {
+        display: none !important;
+    }
+    .main-content,
+    .container-fluid {
+        margin: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+}
+
